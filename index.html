@@ -54,6 +54,23 @@ button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10p
 </section>
 <section id="v-kafa" hidden><style>details{margin-top:28px}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.warn{border:2px solid var(--red);border-radius:14px;padding:16px;margin:14px 0}.warn h3{color:var(--red);font-size:18px}.warn ul,.chk0{margin:8px 0 0;padding-left:20px}.warn li,.chk0 li{margin:6px 0}.ck{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid var(--line)}.ck input{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}.ck input:checked+span{color:var(--mut);text-decoration:line-through}</style><div class="p"><div class="chips" style="flex-wrap:wrap" id="km" role="group" aria-label="협회 메뉴"></div><div id="kb"></div></div></section>
 
+<!--KDH-->
+<section id="v-kdh" hidden>
+<style>
+#v-kdh{padding-bottom:40px}#v-kdh .cov{background:linear-gradient(180deg,var(--red),var(--deep));color:#fff;padding:28px 20px 24px}#v-kdh .cov p{font-size:15px;opacity:.9}#v-kdh .cov h2{font-size:34px;margin:4px 0 0}
+#v-kdh .tot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-top:26px;border-top:1px solid #ffffff3d;padding-top:14px}#v-kdh .tot .num{display:block;white-space:nowrap;font-size:40px;line-height:1.05}#v-kdh .tot small{font-size:14px;opacity:.9}
+#kst{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}#kst:empty{display:none}#v-kdh .ck input:checked+span{color:inherit;text-decoration:none}
+#v-kdh article{padding:30px 0;border-bottom:1px solid var(--line)}#v-kdh .hd{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px}#v-kdh .hd h3{font-size:22px;line-height:1.25}#v-kdh .hd .num{font-size:44px;line-height:1}#v-kdh .hd .w{color:var(--red)}#v-kdh .vd{justify-content:flex-start}
+#v-kdh h4{font-size:14px;color:var(--mut);font-weight:600;margin:18px 0 4px}#v-kdh .tx{white-space:pre-wrap;font-size:17px;line-height:1.65}#v-kdh .on{font-weight:700;color:var(--red);margin-top:8px}
+#v-kdh textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;color:inherit;border:1px solid #dcd8d8;border-radius:12px;padding:12px;min-height:96px;resize:vertical;background:#fff;display:block}#v-kdh label.q{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+#v-kdh .ck{border:0;margin-top:8px}#v-kdh .ck input{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}#v-kdh .ck{display:flex;align-items:center;gap:12px;min-height:48px}
+#v-kdh .ph{display:grid;gap:8px;margin-top:16px}#v-kdh .ph img{width:100%;height:auto;display:block;border-radius:12px;background:var(--soft)}#v-kdh .ed .ph{grid-template-columns:1fr 1fr}#v-kdh .ed .ph img{aspect-ratio:1;object-fit:cover}#v-kdh .ph button{width:100%;margin-top:4px;font-size:14px}
+#v-kdh .add{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border:1px solid var(--red);color:var(--red);font-weight:600;border-radius:12px;cursor:pointer}#v-kdh .add:focus-within{outline:3px solid var(--red);outline-offset:2px}#v-kdh .add input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0}
+</style>
+<div class="cov"><p>대구군위 피닉스 34번 · KAIST 등록 지도자</p><h2>김도현의 2026 시즌</h2><div class="tot"><div><span class="num">1승 1패</span><small>출전 2경기</small></div><div><span class="num" id="kpt"></span><small>팀 득점</small></div><div><span class="num">5위</span><small>팀 최종 순위</small></div></div></div>
+<div class="p"><div id="kbk"><div id="kl"></div></div></div>
+</section>
+<!--/KDH-->
 <style>
 :root{--line:#ece9e9;--soft:#f6f4f4}
 .num{font-family:"Barlow Condensed","Pretendard Variable",Pretendard,sans-serif;font-weight:600;letter-spacing:0}
@@ -589,6 +606,14 @@ const V={home:'한국 미식축구',games:'경기 일정·결과',league:'사회
 const route=()=>{let v=location.hash.slice(1);if(KM[v]){ks=v;v='kafa'}if(!V[v])v='home';for(const x in V)$('v-'+x).hidden=x!=v;$('ttl').textContent=V[v];document.querySelectorAll('#tabs a').forEach(a=>a.hash=='#'+(v=='stats'?'uni':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v=='teams')map();if(v=='kafa')kafa()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 document.querySelector('#tabs a[href="#teams"]').addEventListener('click',()=>{sel=null;teams();scrollTo(0,0)});
+/*KDH*/
+V.kdh='시즌 기록장';
+{const S={"letter": "고생했어용🩷🩷", "g1025": {"played": true, "photos": ["kdh-1.jpg", "kdh-2.jpg", "kdh-3.jpg"]}, "g1108": {"played": true, "photos": ["kdh-4.jpg", "kdh-5.jpg", "kdh-6.jpg"]}};const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),me='대구군위 피닉스';
+const K=[['1025','조별리그'],['1108','5~8위 결정전']].map(([d,v])=>{const g=G.find(g=>g.d==d&&(g.a==me||g.z==me)),h=g.a==me;return{d,v,g,o:h?g.z:g.a,me:h?g.p:g.q,op:h?g.q:g.p,x:S['g'+d]||{}}}),R=(t,x)=>x?`<h4>${t}</h4><p class="tx">${E(x)}</p>`:'';
+$('kpt').textContent=K.reduce((s,k)=>s+ +k.me,0);
+$('kl').innerHTML=(S.letter?`<article><h4 style="margin-top:0">시즌을 마친 도현에게</h4><p class="tx">${E(S.letter)}</p></article>`:'')+K.map(k=>{const w=+k.me>+k.op;return `<article><div class="hd"><div><p class="m">${dt(k.d)} · ${k.v}</p><h3>${k.o}전 ${w?'승리':'패배'}</h3></div><span class="num${w?' w':''}">${k.me}:${k.op}</span></div>${vl(k.g)}${k.x.played?'<p class="on">출전</p>':''}<div class="ph">${(k.x.photos||[]).map((p,n)=>`<img src="${p}" loading="lazy" alt="${k.o}전 사진 ${n+1}">`).join('')}</div>${R('잘한 점',k.x.good)}${R('응원 메시지',k.x.cheer)}</article>`}).join('');
+$('mine').parentElement.insertAdjacentHTML('afterbegin','<a class="row" id="kent" href="#kdh"><b style="color:var(--red)">김도현의 2026 시즌</b><span class="m">34번 기록장</span></a>')}
+/*/KDH*/
 $('hcom').innerHTML=CO;comps();games();teams();stats();uni();home();route();window.__n=[T.length,G.length,G.filter(g=>g.p==null).length,S.length,S.filter(s=>!T.some(t=>t.n==s.n)).length];
 }
 </script>
